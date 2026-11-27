@@ -68,6 +68,12 @@
         "package.json": true,
         "package-lock.json": true
     },
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.expand": false,
+    "explorer.fileNesting.patterns": {
+        "main.tex": "main.pdf, references.bib",
+        "README.md": "LICENSE, .envrc, .gitignore, .latexmkrc, .textlintrc, prh.yml, flake.nix, flake.lock, setup.sh"
+    },
     "textlint.run": "onType",
     "textlint.autoFixOnSave": true,
     "textlint.configPath": "./.textlintrc",
