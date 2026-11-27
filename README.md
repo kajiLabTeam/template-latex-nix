@@ -1,6 +1,11 @@
 # 論文テンプレート（Nix 版）
 IPSJ（情報処理学会研究報告）・WiNF（情報学ワークショップ）・卒論の LaTeX 環境を Nix flake で構築する．
 
+## このテンプレートの使い方
+
+GitHub のこのリポジトリのページ右上にある緑色の **Use this template** ボタンを押し，**Create a new repository** を選ぶ．
+自分のアカウントにコピーされた新しいリポジトリを `git clone` し，次の「環境構築」に進む．
+
 ## 環境構築
 
 Nix + direnv + textlint を使う前提で，macOS で行う．
