@@ -12,6 +12,16 @@
             ]
         },
         {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "%DOC%"
+            ]
+        },
+        {
             "name": "pbibtex",
             "command": "pbibtex",
             "args": [
@@ -21,6 +31,13 @@
         }
     ],
     "latex-workshop.latex.recipes": [
+        {
+            // 卒論（uplatex）など，.latexmkrc の設定でビルドする
+            "name": "latexmk (.latexmkrc)",
+            "tools": [
+                "latexmk"
+            ]
+        },
         {
             "name": "日本語論文 (pbibtex)",
             "tools": [
@@ -71,8 +88,7 @@
     "explorer.fileNesting.enabled": true,
     "explorer.fileNesting.expand": false,
     "explorer.fileNesting.patterns": {
-        "main.tex": "main.pdf, references.bib",
-        "README.md": "LICENSE, .envrc, .gitignore, .latexmkrc, .textlintrc, prh.yml, flake.nix, flake.lock, setup.sh"
+        "README.md": "LICENSE, .envrc, .gitignore, .textlintrc, prh.yml, flake.nix, flake.lock, setup.sh, .latexmkrc"
     },
     "textlint.run": "onType",
     "textlint.autoFixOnSave": true,

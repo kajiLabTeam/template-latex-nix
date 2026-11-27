@@ -1,5 +1,5 @@
-# 情報処理学会 (IPSJ) 論文テンプレート（Nix 版）
-ipsj.cls + ipsjtech.sty 用の LaTeX 環境を Nix flake で構築する．
+# 論文テンプレート（Nix 版）
+IPSJ（情報処理学会研究報告）・WiNF（情報学ワークショップ）・卒論の LaTeX 環境を Nix flake で構築する．
 
 ## 環境構築
 
@@ -41,33 +41,40 @@ exec zsh
 
 ## ディレクトリ構成
 
-- `main.tex`: 論文本体（ここだけ書く）
+テンプレートごとにディレクトリが分かれており，使う方だけ編集し，不要な方のディレクトリは削除してよい．
+
+| ディレクトリ | テンプレート |
+| --- | --- |
+| `ipsj/` | IPSJ（情報処理学会研究報告，ipsj.cls + ipsjtech.sty）．[情報処理学会 論文執筆キット](https://www.ipsj.or.jp/journal/submit/style.html)の `tech-jsample.tex` を元にしている |
+| `winf/` | WiNF（情報学ワークショップ）．[WiNF 2026 投稿案内](https://sites.google.com/view/winf2026/submission)の LaTeX 版を元にしている |
+| `thesis/` | 卒論 本論 |
+| `thesis-abstract/` | 卒論 概要 |
+
+各ディレクトリの中身は共通．
+
+- `main.tex`: 論文本体
 - `references.bib`: 参考文献
-- `style/`: 触らなくてよい
-- `prh.yml`, `.textlintrc`: 文章校正の設定
-- `flake.nix`, `.envrc`, `.latexmkrc`: ビルド環境
+- `chapters/`: 本論の各章（`thesis/` のみ．章を追加したら `main.tex` に `\include{chapters/xxx}` を追記する）
 
 ## VS Code でビルド
 
 LaTeX Workshop を使う．direnv 拡張が Nix の環境を読み込むので，VS Code は普通に起動してよい．
 
-1. VS Code でこのリポジトリを開き，[main.tex](./main.tex) を開く．
+1. VS Code でこのリポジトリを開き，使うテンプレートの `main.tex`（例: `ipsj/main.tex`）を開く．
 2. ビルドする．次のいずれか．
    - 保存（`⌘ + S`）で自動ビルド
    - `⌘ + Option + B`
-   - 左サイドバーの TeX アイコン → `Build LaTeX project` → レシピ `platex -> pbibtex -> platex*2`
 3. PDF は同じ画面のタブに表示される（`View LaTeX PDF` / `⌘ + Option + V`）．PDF 上を `⌘ + クリック` すると該当のソース行へジャンプできる（SyncTeX）．
-
-エラーは「問題」パネル（`⌘ + Shift + M`）と LaTeX Workshop の出力ログで確認する．
-`spawn ptex2pdf ENOENT` が出る場合は `Developer: Reload Window` を実行し，それでも直らなければ `View → Output` の `direnv` を確認する．
 
 ## 手動ビルド
 
 手動で PDF に書き出す場合は，以下のコマンドを使用する．
 
 ```sh
-latexmk main.tex          # platex -> pbibtex -> dvipdfmx（main.pdf が直下に出力）
-nix build                 # result/main.pdf に出力
+cd ipsj                   # または winf / thesis / thesis-abstract
+latexmk main.tex          # platex -> pbibtex -> dvipdfmx（main.pdf が同じディレクトリに出力）
+
+nix build .#ipsj          # result/main.pdf に出力（.#winf，.#thesis，.#thesis-abstract も同様）
 ```
 
 ## 文章校正（textlint）
@@ -77,7 +84,7 @@ nix build                 # result/main.pdf に出力
 
 ## 参考文献（references.bib）
 
-文献は BibTeX 形式で [references.bib](./references.bib) に追記する．
+文献は BibTeX 形式で `references.bib` に追記する．
 
 ## 自動保存（commit・push）
 

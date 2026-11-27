@@ -2,7 +2,9 @@
   "plugins": [
     "latex2e"
   ],
-  "filters": {},
+  "filters": {
+    "comments": true
+  },
   "rules": {
     "preset-ja-technical-writing": {
       "no-mix-dearu-desumasu": {
@@ -17,12 +19,8 @@
         "max": 2
       },
       "max-kanji-continuous-len": {
-        "max": 6,
-        "allow": [
-          "分類精度向上手法",
-          "行動分類精度向上",
-          "文字列照合手法"
-        ]
+        "max": 8,
+        "allow": []
       }
     },
     "preset-jtf-style": {
