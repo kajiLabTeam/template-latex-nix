@@ -23,3 +23,6 @@ package-lock.json
 result
 .direnv
 *.out
+
+# Auto-commit log
+.vscode/.auto-commit.log

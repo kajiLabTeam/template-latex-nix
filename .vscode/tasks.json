@@ -1,0 +1,82 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "🟢 自動保存開始（5分ごと commit＋push）",
+            "type": "shell",
+            "command": "${workspaceFolder}/.vscode/cron-manage.sh",
+            "args": [
+                "start"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "🟡 自動保存開始（commit のみ）",
+            "type": "shell",
+            "command": "${workspaceFolder}/.vscode/cron-manage.sh",
+            "args": [
+                "start-no-push"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "🛑 自動保存停止",
+            "type": "shell",
+            "command": "${workspaceFolder}/.vscode/cron-manage.sh",
+            "args": [
+                "stop"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "❓ 自動保存の状態確認",
+            "type": "shell",
+            "command": "${workspaceFolder}/.vscode/cron-manage.sh",
+            "args": [
+                "status"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "📝 自動保存ログ表示",
+            "type": "shell",
+            "command": "tail",
+            "args": [
+                "-n",
+                "20",
+                "${workspaceFolder}/.vscode/.auto-commit.log"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        }
+    ]
+}

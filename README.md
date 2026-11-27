@@ -78,3 +78,18 @@ nix build                 # result/main.pdf に出力
 ## 参考文献（references.bib）
 
 文献は BibTeX 形式で [references.bib](./references.bib) に追記する．
+
+## 自動保存（commit・push）
+
+`Terminal → Run Task` から以下を選ぶと，5 分ごとに変更を自動 commit（・push）する．
+cron を使用する．macOS では cron にフルディスクアクセスが必要な場合がある．
+
+| タスク | 内容 |
+| --- | --- |
+| 🟢 自動保存開始 | 5 分ごとに commit と push |
+| 🟡 自動保存開始（commit のみ） | push しない |
+| 🛑 自動保存停止 | cron ジョブを削除 |
+| ❓ 自動保存の状態確認 | 状態を表示 |
+| 📝 自動保存ログ表示 | `.vscode/.auto-commit.log` の末尾 |
+
+現在のブランチに `git add -A` で commit する．main に直接積みたくない場合は作業ブランチに切り替えてから開始する．
